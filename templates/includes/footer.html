@@ -1,0 +1,110 @@
+<style>
+.footer {
+  color: rgb(94, 88, 5) !important;
+  font-size: 0.95rem;
+}
+.footer a {
+  color: rgb(94, 88, 5) !important;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #d4af37 !important;
+}
+.footer h5, .footer h6 {
+  color: rgb(94, 88, 5) !important;
+}
+.footer .divider {
+  border-top: 2px solid rgba(94, 88, 5, 0.3);
+  margin: 2rem 0;
+}
+.footer .social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+.footer .social-icons a:hover {
+  color: #d4af37;
+}
+.footer .newsletter-form input {
+  max-width: 200px;
+}
+</style>
+
+<footer class="footer py-5 position-relative" style="background: linear-gradient(135deg, #fdfdfd, #f4f4f4); border-top: 2px solid rgba(94, 88, 5, 0.2);">
+  <div class="container">
+
+    <!-- Linea divisoria iniziale -->
+    <hr class="divider">
+
+    <div class="row gy-4">
+      <!-- Brand -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold">Samadafilati</h5>
+        <p class="small">Creatività, qualità e passione in ogni filo. Scopri il nostro mondo fatto a mano.</p>
+        <div class="social-icons mt-3">
+          {% if brand.facebook %}
+            <a href="{{ brand.facebook }}"><i class="fab fa-facebook-f"></i></a>
+          {% endif %}
+          {% if brand.instagram %}
+            <a href="{{ brand.instagram }}"><i class="fab fa-instagram"></i></a>
+          {% endif %}
+          {% if brand.youtube %}
+            <a href="{{ brand.youtube }}"><i class="fab fa-youtube"></i></a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase">Informazioni</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'pagina_dinamica' slug='chi_siamo' %}">Chi Siamo</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='sostenibilita' %}">Sostenibilità</a></li>
+          <li><a href="{% url 'contatti' %}">Contatti</a></li>
+        </ul>
+      </div>
+
+      <!-- Assistenza -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase">Assistenza</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'pagina_dinamica' slug='faq' %}">FAQ</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='spedizione' %}">Spedizione</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='resi' %}">Resi</a></li>
+          <li><a href="{% url 'pagina_dinamica' slug='termini_condizioni' %}">Termini e Condizioni</a></li>
+        </ul>
+      </div>
+
+      <!-- Contatti -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-uppercase">Contatti</h6>
+        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> {{ contatti_brand.indirizzo }}</p>
+        <p class="mb-1"><i class="fas fa-city me-2"></i> {{ contatti_brand.cap_citta }}</p>
+        <p class="mb-1"><i class="fas fa-envelope me-2"></i>
+          <a href="mailto:{{ contatti_brand.email }}">{{ contatti_brand.email }}</a>
+        </p>
+        <p class="mb-1"><i class="fas fa-phone me-2"></i>
+          <a href="tel:{{ contatti_brand.telefono }}">{{ contatti_brand.telefono }}</a>
+        </p>
+        <p class="mb-1"><i class="fas fa-id-card me-2"></i> P.IVA: {{ contatti_brand.partita_iva }}</p>
+      </div>
+    </div>
+
+    <!-- Linea divisoria finale -->
+    <hr class="divider">
+
+    <!-- Newsletter + copyright -->
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        <p class="mb-0 small">&copy; 2025 Samadafilati. Tutti i diritti riservati.</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+        <form class="d-flex justify-content-center justify-content-md-end newsletter-form gap-2">
+          <input type="email" class="form-control form-control-sm" placeholder="La tua email">
+          <button type="submit" class="btn btn-sm btn-outline-dark">Iscriviti</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</footer>

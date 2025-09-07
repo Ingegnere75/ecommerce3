@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Il mio sito{% endblock %}</title>
+  
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{% static 'bootstrap5/css/bootstrap.min.css' %}">
+
+  <!-- Font elegante -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  {% include 'includes/navbar.html' %}
+
+  <!-- Blocco centrale -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'includes/footer.html' %}
+
+  <!-- JS Bootstrap -->
+  <script src="{% static 'bootstrap5/js/bootstrap.bundle.min.js' %}"></script>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

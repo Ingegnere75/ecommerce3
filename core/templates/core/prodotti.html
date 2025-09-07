@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categorie - Samadafilati{% endblock %}
+
+{# 🎬 INTRO VIDEO O IMMAGINE DA ADMIN (solo se presente e visibile) #}
+{% if intro and intro.visibile %}
+  <div id="video-intro" class="video-intro">
+    {% if intro.usa_video and intro.video %}
+      <video id="intro-video" autoplay muted playsinline preload="auto"
+             {% if intro.poster %}poster="{{ intro.poster.url }}"{% endif %}>
+        <source src="{{ intro.video.url }}" type="video/mp4">
+      </video>
+    {% elif intro.immagine %}
+      <img src="{{ intro.immagine.url }}" class="img-fluid w-100" alt="Intro">
+    {% endif %}
+  </div>
+{% endif %}
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Scopri le nostre Categorie</h2>
+    <div class="row g-4">
+      {% for categoria in categorie %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'sottocategorie' categoria.slug %}" class="text-decoration-none">
+          <div class="card shadow-lg border-0 h-100 hover-zoom">
+            <img src="{{ categoria.immagine.url }}" class="card-img-top" alt="{{ categoria.nome }}">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ categoria.nome }}</h5>
+              <p class="card-text text-muted small">{{ categoria.descrizione|truncatechars:120 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

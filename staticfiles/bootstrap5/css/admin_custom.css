@@ -1,0 +1,29 @@
+body {
+    background-color: #f3f4f6;
+    font-family: 'Jost', sans-serif;
+}
+
+h1.display-6 {
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.table th {
+    font-size: 0.9rem;
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn-sm i {
+    font-size: 0.85rem;
+}

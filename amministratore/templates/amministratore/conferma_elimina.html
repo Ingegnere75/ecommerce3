@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Elimina Entrata{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-danger">⚠️ Conferma Eliminazione</h2>
+  <p>Sei sicuro di voler eliminare l'arrivo <strong>{{ entrata.codice_arrivo }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Elimina</button>
+    <a href="{% url 'dettaglio-entrata' entrata.pk %}" class="btn btn-secondary">Annulla</a>
+  </form>
+</div>
+{% endblock %}

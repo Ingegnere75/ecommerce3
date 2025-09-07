@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ prodotto.nome }} - Dettaglio{% endblock %}
+
+{% block content %}
+
+
+
+<section class="py-5 bg-white">
+
+  {# 🎬 INTRO VIDEO O IMMAGINE DA ADMIN (solo se presente e visibile) #}
+{% if intro and intro.visibile %}
+  <div id="video-intro" class="video-intro">
+    {% if intro.usa_video and intro.video %}
+      <video id="intro-video" autoplay muted playsinline preload="auto"
+             {% if intro.poster %}poster="{{ intro.poster.url }}"{% endif %}>
+        <source src="{{ intro.video.url }}" type="video/mp4">
+      </video>
+    {% elif intro.immagine %}
+      <img src="{{ intro.immagine.url }}" class="img-fluid w-100" alt="Intro">
+    {% endif %}
+  </div>
+{% endif %}
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="btn btn-outline-primary rounded-pill">
+        <i class="fas fa-arrow-left me-1"></i> Torna indietro
+      </a>
+
+      {% if user.is_authenticated %}
+        <button id="wishlist-btn" class="wishlist-btn {% if prodotto in user.wishlist_items.all %}active{% endif %}" onclick="toggleWishlist({{ prodotto.id }})">
+          <i id="heart-icon" class="fas fa-heart"></i>
+        </button>
+      {% else %}
+        <button class="wishlist-btn" onclick="alert('Effettua il login per usare la wishlist');">
+          <i class="fas fa-heart text-secondary"></i>
+        </button>
+      {% endif %}
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <img id="product-image" src="{{ prodotto.immagine.url }}" class="img-fluid rounded shadow hover-zoom" alt="{{ prodotto.nome }}" style="height: {{ prodotto.altezza }}px;">
+      </div>
+
+      <div class="col-lg-6">
+        <h2 class="fw-bold">{{ prodotto.nome }}</h2>
+
+        <div class="border rounded p-3 shadow-sm my-3 text-center">
+          {% if prodotto.prezzo_scontato and prodotto.prezzo_scontato < prodotto.prezzo %}
+            <div class="text-muted text-decoration-line-through">€ {{ prodotto.prezzo|floatformat:2 }}</div>
+            <div class="fs-3 fw-bold text-success">€ {{ prodotto.prezzo_scontato|floatformat:2 }}</div>
+          {% else %}
+            <div class="fs-3 fw-bold">€ {{ prodotto.prezzo|floatformat:2 }}</div>
+          {% endif %}
+        </div>
+
+        {% if prodotto.sottocategoria and prodotto.sottocategoria.is_sconto %}
+          <span class="badge bg-success">Sconto {{ prodotto.sottocategoria.percentuale_sconto }}%</span>
+        {% elif prodotto.categoria and prodotto.categoria.is_sconto %}
+          <span class="badge bg-success">Sconto {{ prodotto.categoria.percentuale_sconto }}%</span>
+        {% endif %}
+
+        <p class="mt-3 text-muted">{{ prodotto.descrizione }}</p>
+        <ul class="list-unstyled">
+          <li><strong>Codice:</strong> {{ prodotto.codice_prodotto }}</li>
+          <li><strong>Magazzino:</strong> {{ prodotto.codice_magazzino }}</li>
+          <li><strong>Disponibilità:</strong> {{ prodotto.disponibilita }}</li>
+        </ul>
+
+        {% if colori %}
+          <p class="fw-bold mb-2">Colorazioni:</p>
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            {% for colore in colori %}
+              <span class="rounded-circle border" style="background-color: {{ colore }}; width: 30px; height: 30px;"></span>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'aggiungi_al_carrello' prodotto.pk %}" id="add-to-cart-form">
+          {% csrf_token %}
+          <div class="input-group mt-4" style="max-width: 200px;">
+            <input type="number" name="quantita" class="form-control shadow-sm border-success" min="1" max="{{ prodotto.disponibilita }}" value="1" required>
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-cart-plus me-1"></i> Aggiungi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('add-to-cart-form');
+  const image = document.getElementById('product-image');
+
+  if (form && image) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const rect = image.getBoundingClientRect();
+      const clone = image.cloneNode(true);
+      clone.style.position = 'fixed';
+      clone.style.top = `${rect.top + window.scrollY}px`;
+      clone.style.left = `${rect.left + window.scrollX}px`;
+      clone.style.width = `${rect.width}px`;
+      clone.style.height = `${rect.height}px`;
+      clone.style.transition = 'transform 1.3s ease, opacity 1.3s ease';
+      clone.style.zIndex = 1000;
+      clone.style.borderRadius = '12px';
+      clone.style.pointerEvents = 'none';
+      document.body.appendChild(clone);
+
+      setTimeout(() => {
+        clone.style.transform = 'scale(1.3)';
+      }, 50);
+
+      setTimeout(() => {
+        clone.style.transform = 'scale(0.1) translateY(-100px)';
+        clone.style.opacity = '0';
+      }, 700);
+
+      setTimeout(() => {
+        clone.remove();
+        form.submit();
+      }, 1500);
+    });
+  }
+});
+</script>
+
+{% block extra_styles %}
+<style>
+/* Animazione zoom per carosello */
+.carousel-item img {
+  transition: transform 0.6s ease-in-out;
+}
+.carousel-item.active img {
+  transform: scale(1.01);
+}
+
+/* Divider elegante */
+.decorative-line {
+  border: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgb(94, 88, 5), transparent);
+  width: 60%;
+  margin: 2rem auto;
+  opacity: 0.5;
+}
+
+/* Ovale decorativo attorno al bottone */
+.oval-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 60px;
+  background: rgba(94, 88, 5, 0.1);
+  border: 2px solid rgba(94, 88, 5, 0.4);
+  transition: box-shadow 0.4s ease-in-out, transform 0.3s ease;
+}
+.oval-wrapper:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 12px 4px rgba(181, 158, 0, 0.4);
+  border-color: #b59e00;
+}
+
+/* Bottone ovale interno */
+.btn-oval {
+  background-color: rgb(94, 88, 5);
+  color: white;
+  padding: 0.5rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-oval:hover {
+  background-color: #b59e00;
+  color: white;
+}
+
+/* Video o immagine di intro a schermo intero */
+#video-intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+#video-intro video,
+#video-intro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+{% endblock %}
+

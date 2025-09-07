@@ -1,0 +1,64 @@
+/* Transizioni e movimenti al passaggio del mouse */
+.product-card:hover {
+    transform: translateY(-10px);
+    transition: transform 0.3s ease;
+}
+
+/* Footer dinamico */
+footer {
+    margin-top: 30px;
+}
+
+/* Effetto di scorrimento */
+body, html {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+#products-row {
+    flex-grow: 1;
+}
+
+/* Styling per il carousel */
+.hero img {
+    object-fit: cover;
+    height: 400px;
+}
+
+/* Categorie e nuove collezioni */
+.card-img-top {
+    object-fit: cover;
+    height: 250px;
+}
+
+/* Placeholder per card vuote */
+.product-card .card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Card in base al numero di prodotti */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.hero-banner {
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-banner img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+  }
+  .banner-content {
+    z-index: 10;
+  }
+
+  
+ 

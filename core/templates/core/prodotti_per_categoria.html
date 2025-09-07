@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ categoria.nome }} - Samadafilati{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light page-fade">
+  <div class="container">
+
+    <!-- 🔙 Torna -->
+    <div class="mb-4">
+      <a href="{% url 'categorie' %}" class="btn btn-outline-primary rounded-pill">
+        <i class="fas fa-arrow-left me-1"></i> Torna alle categorie
+      </a>
+    </div>
+
+    <!-- 🏷️ Nome categoria -->
+    <h2 class="text-center fw-bold mb-5 text-uppercase">{{ categoria.nome }}</h2>
+
+    <!-- 🎯 Sconto categoria -->
+    {% include 'includes/sconto_categoria.html' with categoria=categoria %}
+
+    <!-- 🛍️ Prodotti -->
+    <div class="row g-4">
+      {% for prodotto in prodotti %}
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm hover-zoom">
+          <img src="{{ prodotto.immagine.url }}" class="card-img-top rounded-top" style="height: 250px; object-fit: cover;" alt="{{ prodotto.nome }}">
+          <div class="card-body text-center d-flex flex-column justify-content-between">
+            <h5 class="card-title fw-bold">{{ prodotto.nome }}</h5>
+            <p class="text-muted small">{{ prodotto.descrizione|truncatechars:100 }}</p>
+
+            {% if prodotto.prezzo_scontato and prodotto.prezzo_scontato < prodotto.prezzo %}
+              <p class="mb-1">
+                <span class="text-muted text-decoration-line-through">€ {{ prodotto.prezzo|floatformat:2 }}</span><br>
+                <span class="fw-bold text-success">€ {{ prodotto.prezzo_scontato|floatformat:2 }}</span>
+              </p>
+            {% else %}
+              <p class="fw-bold text-primary mb-1">€ {{ prodotto.prezzo|floatformat:2 }}</p>
+            {% endif %}
+
+            <a href="{% url 'dettaglio_prodotto' prodotto.id %}" class="btn btn-outline-dark mt-2 w-100">
+              <i class="fas fa-eye me-1"></i> Dettagli
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+        <div class="col-12 text-center">
+          <p class="text-muted fs-5">Nessun prodotto disponibile per questa categoria.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🌟 Styles -->
+<style>
+.page-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s ease-in-out;
+}
+.page-fade.page-loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hover-zoom {
+  transition: transform 0.3s ease;
+}
+.hover-zoom:hover {
+  transform: scale(1.03);
+}
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const page = document.querySelector('.page-fade');
+    if (page) {
+      setTimeout(() => {
+        page.classList.add('page-loaded');
+      }, 50);
+    }
+  });
+</script>
+{% endblock %}

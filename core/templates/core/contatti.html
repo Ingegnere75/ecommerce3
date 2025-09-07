@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contattaci - Kaira{% endblock %}
+
+{# 🎬 INTRO VIDEO O IMMAGINE DA ADMIN (solo se presente e visibile) #}
+{% if intro and intro.visibile %}
+  <div id="video-intro" class="video-intro">
+    {% if intro.usa_video and intro.video %}
+      <video id="intro-video" autoplay muted playsinline preload="auto"
+             {% if intro.poster %}poster="{{ intro.poster.url }}"{% endif %}>
+        <source src="{{ intro.video.url }}" type="video/mp4">
+      </video>
+    {% elif intro.immagine %}
+      <img src="{{ intro.immagine.url }}" class="img-fluid w-100" alt="Intro">
+    {% endif %}
+  </div>
+{% endif %}
+  <div class="mb-4">
+    <a href="{% url 'home' %}" class="btn btn-outline-warning rounded-pill">
+      <i class="fas fa-arrow-left me-1"></i> Torna alla Home
+    </a>
+  </div>
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card parchment-card shadow-lg border-0">
+        <div class="card-body p-5 parchment-font">
+          <h2 class="text-center text-gold fw-bold mb-4">📜 Manda un Messaggio </h2>
+
+          {% if request.GET.success %}
+            <div id="messaggioSuccesso">
+              <div class="alert alert-success alert-dismissible fade show" role="alert">
+                Messaggio inviato con successo.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi"></button>
+              </div>
+            </div>
+          {% endif %}
+
+          <form method="post" enctype="multipart/form-data" id="contattoForm">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="email" class="form-label text-gold fw-bold">📧 Email</label>
+              <input type="email" name="email" id="email" class="form-control parchment-input" placeholder="es. albus@hogwarts.edu" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="oggetto" class="form-label text-gold fw-bold">🧾 Oggetto</label>
+              <input type="text" name="oggetto" id="oggetto" class="form-control parchment-input" placeholder="Oggetto della tua pergamena" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="messaggio" class="form-label text-gold fw-bold">🖋️ Messaggio</label>
+              <textarea name="messaggio" id="messaggio" class="form-control parchment-input" rows="6" placeholder="Scrivi il tuo messaggio magico..." required></textarea>
+            </div>
+
+            <div class="mb-4">
+              <label for="allegato" class="form-label text-gold fw-bold">📎 Allegato (facoltativo)</label>
+              <input type="file" name="allegato" id="allegato" class="form-control parchment-input">
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn parchment-btn fw-bold px-5 py-2">📨 Invia </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
+
+.parchment-wrapper {
+  background: url('{% static "img/pergamena-bg.jpg" %}') center center no-repeat;
+  background-size: cover;
+  padding: 3rem 1rem;
+  border-radius: 20px;
+}
+
+#video-intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#video-intro video,
+#video-intro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.parchment-card {
+  background-color: rgba(253, 246, 227, 0.95);
+  background-image: url('{% static "img/pergamena-texture.jpg" %}');
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 2px solid #d8caa0;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+}
+
+.parchment-font {
+  font-family: 'IM Fell English SC', serif;
+  color: #3a2f0b;
+  font-size: 1.1rem;
+}
+
+.text-gold {
+  color: rgb(94, 88, 5);
+}
+
+.parchment-input {
+  background-color: #fdf6e3;
+  border: 1px solid rgba(94, 88, 5, 0.4);
+  border-radius: 8px;
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1rem;
+  color: #3a2f0b;
+}
+
+.parchment-input::placeholder {
+  font-style: italic;
+  color: #7a6b35;
+}
+
+.parchment-btn {
+  background-color: rgb(94, 88, 5);
+  color: white;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.parchment-btn:hover {
+  background-color: #d4af37;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* Animazione zoom per carosello */
+.carousel-item img {
+  transition: transform 0.6s ease-in-out;
+}
+.carousel-item.active img {
+  transform: scale(1.01);
+}
+
+/* Divider elegante */
+.decorative-line {
+  border: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgb(94, 88, 5), transparent);
+  width: 60%;
+  margin: 2rem auto;
+  opacity: 0.5;
+}
+
+/* Ovale decorativo attorno al bottone */
+.oval-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 60px;
+  background: rgba(94, 88, 5, 0.1);
+  border: 2px solid rgba(94, 88, 5, 0.4);
+  transition: box-shadow 0.4s ease-in-out, transform 0.3s ease;
+}
+.oval-wrapper:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 12px 4px rgba(181, 158, 0, 0.4);
+  border-color: #b59e00;
+}
+
+/* Bottone ovale interno */
+.btn-oval {
+  background-color: rgb(94, 88, 5);
+  color: white;
+  padding: 0.5rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-oval:hover {
+  background-color: #b59e00;
+  color: white;
+}
+
+/* Video o immagine di intro a schermo intero */
+#video-intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+#video-intro video,
+#video-intro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  setTimeout(() => {
+    const alertBox = document.getElementById('messaggioSuccesso');
+    if (alertBox) alertBox.style.display = 'none';
+  }, 5000);
+
+  document.getElementById('contattoForm').addEventListener('submit', function () {
+    setTimeout(() => {
+      this.reset();
+    }, 200);
+  });
+</script>
+{% endblock %}
+
+
+

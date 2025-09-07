@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Dettaglio Entrata{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">📦 Dettaglio Arrivo in Magazzino</h2>
+
+  <table class="table table-bordered shadow-sm">
+    <tr><th>Codice Arrivo</th><td>{{ entrata.codice_arrivo }}</td></tr>
+    <tr><th>Prodotto</th><td>{{ entrata.nome_prodotto }}</td></tr>
+    <tr><th>Quantità</th><td>{{ entrata.quantita }}</td></tr>
+    <tr><th>Fornitore</th><td>{{ entrata.nome_fornitore }} {{ entrata.cognome_fornitore }}</td></tr>
+    <tr><th>Società</th><td>{{ entrata.nome_societa }}</td></tr>
+    <tr><th>Prezzo con IVA</th><td>€ {{ entrata.prezzo_con_iva }}</td></tr>
+    <tr><th>Prezzo Trasporto</th><td>€ {{ entrata.prezzo_trasporto }}</td></tr>
+    <tr><th>Prezzo Totale</th><td><strong>€ {{ entrata.prezzo_totale }}</strong></td></tr>
+    <tr><th>Data Arrivo</th><td>{{ entrata.data_arrivo|date:"d/m/Y" }}</td></tr>
+    <tr><th>Link Fornitore</th>
+        <td>
+          {% if entrata.link_fornitore %}
+            <a href="{{ entrata.link_fornitore }}" target="_blank">Vai al link</a>
+          {% else %}
+            Nessun link disponibile
+          {% endif %}
+        </td>
+    </tr>
+  </table>
+
+  <div class="mt-4 d-flex gap-2">
+    <a href="{% url 'modifica-entrata' entrata.pk %}" class="btn btn-warning rounded-pill px-4">
+      <i class="fas fa-edit me-1"></i> Modifica
+    </a>
+    <a href="{% url 'elimina-entrata' entrata.pk %}" class="btn btn-danger rounded-pill px-4">
+      <i class="fas fa-trash me-1"></i> Elimina
+    </a>
+    <a href="{% url 'admin-magazzino' %}" class="btn btn-secondary rounded-pill px-4">
+      <i class="fas fa-arrow-left me-1"></i> Ritorna a Magazzino
+    </a>
+  </div>
+</div>
+{% endblock %}

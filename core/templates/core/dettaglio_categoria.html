@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ categoria.nome }}{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- 🔙 Pulsante Home -->
+    <div class="mb-4">
+      <a href="{% url 'home' %}" class="btn btn-outline-primary rounded-pill">
+        <i class="fas fa-arrow-left me-1"></i> Torna alla Home
+      </a>
+    </div>
+
+    <!-- 🏷️ Titolo Categoria -->
+    <h2 class="text-center text-uppercase fw-bold mb-4">{{ categoria.nome }}</h2>
+
+    <!-- 🎯 Messaggio sconto categoria -->
+    {% include 'includes/sconto_categoria.html' with categoria=categoria %}
+
+    <!-- 🔻 Elenco Sottocategorie -->
+    <div class="row g-4 mt-4">
+      {% for sottocat in sottocategorie %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'prodotti_sottocategoria' sottocat.slug %}" class="text-decoration-none">
+          <div class="card h-100 shadow-sm border-0 hover-zoom">
+            {% if sottocat.immagine %}
+              <img src="{{ sottocat.immagine.url }}" class="card-img-top" alt="{{ sottocat.nome }}" style="object-fit: cover; height: 200px;">
+            {% else %}
+              <img src="{% static 'img/default-placeholder.png' %}" class="card-img-top" alt="Immagine non disponibile" style="object-fit: cover; height: 200px;">
+            {% endif %}
+            <div class="card-body text-center">
+              <h5 class="fw-bold">{{ sottocat.nome }}</h5>
+              {% if sottocat.descrizione %}
+                <p class="text-muted small">{{ sottocat.descrizione|truncatechars:120 }}</p>
+              {% endif %}
+              {% if sottocat.is_sconto %}
+                <p class="text-success fw-bold mt-2">– Sconto del {{ sottocat.percentuale_sconto }}%</p>
+              {% endif %}
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Nessuna sottocategoria disponibile.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- ✨ Style -->
+<style>
+.hover-zoom img {
+  transition: transform 0.4s ease;
+}
+.hover-zoom:hover img {
+  transform: scale(1.05);
+}
+</style>
+{% endblock %}
